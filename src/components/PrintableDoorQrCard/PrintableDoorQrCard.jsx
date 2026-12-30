@@ -1,5 +1,6 @@
 import QRCode from 'qrcode';
 import { useEffect, useId, useState } from 'react';
+import BellOffIcon from '../../icons/BellOffIcon.jsx';
 import DownloadIcon from '../../icons/DownloadIcon.jsx';
 import PrinterIcon from '../../icons/PrinterIcon.jsx';
 import './PrintableDoorQrCard.css';
@@ -70,6 +71,10 @@ export default function PrintableDoorQrCard({ buildingName, requireQrToken }) {
       <div className="door-qr-poster">
         <span className="door-qr-eyebrow">CAMPAINHA DIGITAL</span>
         <span className="door-qr-building">{buildingName}</span>
+        <p className="door-qr-alert">
+          <BellOffIcon size={16} />
+          <span>A campainha física não está funcionando</span>
+        </p>
         {qrDataUrl ? (
           <img
             src={qrDataUrl}
@@ -80,7 +85,8 @@ export default function PrintableDoorQrCard({ buildingName, requireQrToken }) {
           />
         ) : null}
         <p className="door-qr-caption">
-          Aponte a câmera do celular para tocar a campainha sem precisar baixar nada.
+          Escaneie o QR Code com a câmera do celular para tocar a campainha digital — não precisa
+          baixar nada.
         </p>
       </div>
 
@@ -88,7 +94,7 @@ export default function PrintableDoorQrCard({ buildingName, requireQrToken }) {
         <a
           href={qrDataUrl || '#'}
           download="placa-campainha-portaria.png"
-          className="secondary-button"
+          className="secondary-button door-qr-download"
         >
           <DownloadIcon size={18} />
           Baixar PNG
