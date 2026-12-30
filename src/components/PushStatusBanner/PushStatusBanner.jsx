@@ -7,6 +7,11 @@ export default function PushStatusBanner({ savedUnit, busy, onDeactivate }) {
     ? `${savedUnit.blockLabel}, Apto ${savedUnit.apartment}`
     : 'este aparelho';
 
+  const countText =
+    savedUnit?.deviceCount > 1
+      ? ` · ${savedUnit.deviceCount} dispositivos conectados neste apartamento.`
+      : '';
+
   return (
     <section className="push-banner" aria-label="Status das notificações">
       <div className="push-banner-row">
@@ -14,7 +19,8 @@ export default function PushStatusBanner({ savedUnit, busy, onDeactivate }) {
         <div className="push-banner-copy">
           <h2 className="push-banner-title">Notificações ativas</h2>
           <p className="push-banner-detail">
-            Você receberá os toques da portaria para <strong>{unitDescription}</strong>.
+            Você receberá os toques da portaria para <strong>{unitDescription}</strong>
+            {countText}
           </p>
         </div>
       </div>
@@ -25,7 +31,7 @@ export default function PushStatusBanner({ savedUnit, busy, onDeactivate }) {
         disabled={busy}
       >
         <BellOffIcon size={18} />
-        {busy ? 'Desativando...' : 'Desativar notificações'}
+        {busy ? 'Desativando...' : 'Desativar notificações neste aparelho'}
       </button>
     </section>
   );

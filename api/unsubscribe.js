@@ -40,6 +40,7 @@ export default async function handler(req, res) {
     const remaining = await redis.hlen(hashKey);
     if (remaining === 0) {
       await redis.srem('registered_units', unitKey);
+      await redis.del(`unit_pass:${unitKey}`);
     }
   }
   await redis.del(subIndexKey);

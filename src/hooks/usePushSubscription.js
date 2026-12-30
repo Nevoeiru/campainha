@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import subscribeDevice from '../services/subscribeDevice.js';
 import unsubscribeDevice from '../services/unsubscribeDevice.js';
+import isDesktopDevice from '../utils/isDesktopDevice.js';
 import urlBase64ToUint8Array from '../utils/urlBase64ToUint8Array.js';
 
 const STORAGE_KEY = 'campainha_resident_unit';
@@ -48,7 +49,7 @@ export default function usePushSubscription(vapidPublicKey) {
   }, []);
 
   const activate = useCallback(
-    async ({ accessCode, block, apartment }) => {
+    async ({ accessCode, block, apartment, unitPassphrase }) => {
       setError('');
       setSuccess('');
 
@@ -81,10 +82,13 @@ export default function usePushSubscription(vapidPublicKey) {
           });
         }
 
+        const deviceType = isDesktopDevice() ? 'desktop' : 'mobile';
         const result = await subscribeDevice({
           accessCode,
           block,
           apartment,
+          unitPassphrase,
+          deviceType,
           subscription: subscription.toJSON(),
         });
 
@@ -92,11 +96,22 @@ export default function usePushSubscription(vapidPublicKey) {
           block: result.block,
           blockLabel: result.blockLabel,
           apartment: result.apartment,
+          deviceCount: result.deviceCount || 1,
         };
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(unitInfo));
         setSavedUnit(unitInfo);
         setIsSubscribed(true);
-        setSuccess(`Notificações ativadas para ${result.blockLabel}, Apto ${result.apartment}.`);
+
+        const deviceMsg =
+          unitInfo.deviceCount === 1
+            ? '1 dispositivo ativo'
+            : `${unitInfo.deviceCount} dispositivos ativos`;
+        const passMsg = result.createdPassphrase
+          ? ' Guarde sua palavra-passe para adicionar outros celulares ou computadores.'
+          : '';
+        setSuccess(
+          `Notificações ativadas para ${result.blockLabel}, Apto ${result.apartment} (${deviceMsg}).${passMsg}`
+        );
         return true;
       } catch (err) {
         setError(err.message || 'Erro ao ativar notificações.');

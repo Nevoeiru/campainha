@@ -224,6 +224,7 @@ export default async function handler(req, res) {
             const remaining = await redis.hlen(unitHashKey);
             if (remaining === 0) {
               await redis.srem('registered_units', unitKey);
+              await redis.del(`unit_pass:${unitKey}`);
             }
           }
         }
