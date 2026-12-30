@@ -31,7 +31,12 @@ body {
   body {
     display: flex;
     align-items: center;
+    justify-content: center;
     padding-block: var(--space-6);
+  }
+
+  #root {
+    width: 100%;
   }
 
   .app-shell-medium {
