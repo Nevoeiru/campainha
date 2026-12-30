@@ -1,0 +1,103 @@
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.admin-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.admin-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.admin-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.admin-refresh-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-navy);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-security-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.admin-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.admin-pill-on {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.admin-pill-off {
+  background-color: var(--color-accent-soft);
+  color: var(--color-primary);
+}
+
+.admin-login-box {
+  max-width: 420px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.admin-code-input {
+  width: 100%;
+  min-height: 48px;
+  font-size: max(1rem, 1em);
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.admin-logout-btn {
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 2px 4px;
+}
+
+@media (min-width: 860px) {
+  .admin-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .admin-col-right {
+    padding-inline-start: var(--space-6);
+    border-inline-start: 1px solid #dbeafe;
+  }
+}

@@ -9,7 +9,8 @@ Os visitantes tocam a campainha sem ver nome ou telefone de nenhum morador, e os
 - `/imaculadaconceicao` — **Tela Inicial:** escolha entre **Sou morador** e **Não sou morador**.
 - `/imaculadaconceicao/visitante` — **Tela do Visitante (portaria):** seleciona bloco, apartamento, mensagem opcional e toca a campainha. Exibe a resposta do morador em tempo real.
 - `/imaculadaconceicao/morador` — **Área do Morador:** protegida por senha do prédio (`RESIDENT_ACCESS_CODE`), com guia automático para iPhone (Adicionar à Tela de Início).
-- `/imaculadaconceicao/responder` — **Resposta Rápida:** aberta ao tocar na notificação para responder com um clique (`"Já estou descendo"`, `"Pode deixar na portaria"`, etc.) ou recado personalizado.
+- `/imaculadaconceicao/responder` — **Resposta Rápida / Chat:** aberta ao tocar na notificação para responder e conversar em tempo real.
+- `/imaculadaconceicao/admin` — **Painel do Síndico:** protegido por `ADMIN_ACCESS_CODE`, permite resetar palavra-passe/aparelhos de um apartamento e imprimir a placa com o QR Code da portaria.
 - `/` — redireciona automaticamente para `/imaculadaconceicao`.
 
 ## Segurança (repositório público)

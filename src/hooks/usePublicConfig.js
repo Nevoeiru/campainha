@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import fetchPublicConfig from '../services/fetchPublicConfig.js';
 import getDefaultBuildingConfig from '../utils/getDefaultBuildingConfig.js';
 
-export default function usePublicConfig() {
+export default function usePublicConfig(qrToken = '') {
   const [config, setConfig] = useState(() => getDefaultBuildingConfig());
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
 
-    fetchPublicConfig()
+    fetchPublicConfig(qrToken)
       .then((data) => {
         if (!active || !data) {
           return;
@@ -27,6 +27,7 @@ export default function usePublicConfig() {
               : prev.totalRegisteredUnits,
           requireLocation: Boolean(data.requireLocation),
           requireQrToken: Boolean(data.requireQrToken),
+          qrTokenValid: data.qrTokenValid !== false,
           vapidPublicKey: data.vapidPublicKey || prev.vapidPublicKey,
         }));
       })
@@ -42,7 +43,7 @@ export default function usePublicConfig() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [qrToken]);
 
   return { config, loading };
 }

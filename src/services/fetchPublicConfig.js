@@ -1,7 +1,12 @@
-export default async function fetchPublicConfig() {
+export default async function fetchPublicConfig(qrToken = '') {
+  const headers = { Accept: 'application/json' };
+  if (qrToken) {
+    headers['X-Qr-Token'] = qrToken;
+  }
+
   const response = await fetch('/api/config', {
     method: 'GET',
-    headers: { Accept: 'application/json' },
+    headers,
   });
 
   if (!response.ok) {

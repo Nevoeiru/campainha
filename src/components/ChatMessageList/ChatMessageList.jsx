@@ -31,9 +31,7 @@ export default function ChatMessageList({ messages, currentRole }) {
           const isMine = msg.sender === currentRole;
           const senderLabel = isMine
             ? 'Você'
-            : msg.sender === 'resident'
-              ? 'Morador'
-              : 'Visitante';
+            : msg.senderTag || (msg.sender === 'resident' ? 'Morador' : 'Visitante');
 
           return (
             <div

@@ -8,6 +8,7 @@ import sanitizeMessage from './_lib/sanitizeMessage.js';
 import sendJson from './_lib/sendJson.js';
 
 const RING_ID_PATTERN = /^[a-f0-9]{32}$/;
+const SENDER_ID_PATTERN = /^[a-zA-Z0-9_-]{4,24}$/;
 const MAX_MESSAGES_PER_CHAT = 40;
 const MAX_LIFETIME_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MESSAGES = 12;
@@ -30,7 +31,7 @@ function parseMessageEntry(entry) {
 export default async function handler(req, res) {
   if (req.method === 'GET') {
     const ringId = typeof req.query?.id === 'string' ? req.query.id.trim() : '';
-    const token = typeof req.query?.t === 'string' ? req.query.t.trim() : '';
+    const token = String(req.headers['x-chat-token'] || req.query?.t || '').trim();
 
     if (!RING_ID_PATTERN.test(ringId) || token.length < 16) {
       return sendJson(res, 400, { error: 'Parâmetros inválidos.' });
@@ -77,7 +78,8 @@ export default async function handler(req, res) {
       return sendJson(res, 400, { error: parsed.error });
     }
 
-    const { ringId, token, text } = parsed.data;
+    const { ringId, text, senderId } = parsed.data;
+    const token = String(req.headers['x-chat-token'] || parsed.data.token || '').trim();
     if (typeof ringId !== 'string' || !RING_ID_PATTERN.test(ringId.trim())) {
       return sendJson(res, 400, { error: 'Conversa inválida.' });
     }
@@ -128,6 +130,20 @@ export default async function handler(req, res) {
       });
     }
 
+    const residentAliases = { ...(ring.residentAliases || {}) };
+    let senderTag = null;
+    if (role === 'resident' && ring.mode === 'broadcast') {
+      const safeSenderId =
+        typeof senderId === 'string' && SENDER_ID_PATTERN.test(senderId.trim())
+          ? senderId.trim()
+          : 'default';
+      if (!residentAliases[safeSenderId]) {
+        const nextNumber = Object.keys(residentAliases).length + 1;
+        residentAliases[safeSenderId] = `Morador ${nextNumber}`;
+      }
+      senderTag = residentAliases[safeSenderId];
+    }
+
     const now = Date.now();
     const remainingLifetimeMs = Math.max(60000, ring.createdAt + MAX_LIFETIME_MS - now);
     const nextTtlSeconds = Math.min(600, Math.floor(remainingLifetimeMs / 1000));
@@ -136,6 +152,7 @@ export default async function handler(req, res) {
     const newMessage = {
       id: randomBytes(6).toString('hex'),
       sender: role,
+      ...(senderTag ? { senderTag } : {}),
       text: cleanText,
       createdAt: now,
     };
@@ -144,6 +161,7 @@ export default async function handler(req, res) {
       ...ring,
       status: role === 'resident' ? 'active' : ring.status,
       replyText: role === 'resident' ? cleanText : ring.replyText,
+      residentAliases,
       expiresAt: nextExpiresAt,
     };
 

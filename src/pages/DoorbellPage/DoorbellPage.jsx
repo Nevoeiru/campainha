@@ -16,9 +16,9 @@ import requestUserLocation from '../../utils/requestUserLocation.js';
 import './DoorbellPage.css';
 
 export default function DoorbellPage() {
-  const { config, loading } = usePublicConfig();
   const [searchParams] = useSearchParams();
   const qrToken = searchParams.get('k') || '';
+  const { config, loading } = usePublicConfig(qrToken);
 
   const [selectedBlock, setSelectedBlock] = useState('');
   const [selectedApartment, setSelectedApartment] = useState('');
@@ -136,7 +136,14 @@ export default function DoorbellPage() {
         ) : (
           <form className="doorbell-grid" onSubmit={handleSubmit} noValidate>
             <div className="doorbell-col">
-              {!loading && !hasRegisteredUnits ? (
+              {!loading && config.requireQrToken && !config.qrTokenValid ? (
+                <FeedbackAlert
+                  variant="error"
+                  message="Escaneie o QR Code oficial na portaria para visualizar os apartamentos e tocar a campainha."
+                />
+              ) : null}
+
+              {!loading && !hasRegisteredUnits && (!config.requireQrToken || config.qrTokenValid) ? (
                 <FeedbackAlert
                   variant="info"
                   message="Ainda não há apartamentos específicos registrados. Você pode enviar um aviso geral abaixo."
