@@ -8,6 +8,8 @@ export default function ApartmentSelector({
   onBlur,
   error = '',
   disabled = false,
+  includeNotFoundOption = false,
+  notFoundValue = '__NOT_FOUND__',
 }) {
   const selectId = useId();
   const errorId = useId();
@@ -35,6 +37,11 @@ export default function ApartmentSelector({
             Apto {apartment}
           </option>
         ))}
+        {includeNotFoundOption ? (
+          <optgroup label="Não está na lista?">
+            <option value={notFoundValue}>Não encontrei meu apartamento</option>
+          </optgroup>
+        ) : null}
       </select>
       {error ? (
         <span id={errorId} className="field-error" role="alert">

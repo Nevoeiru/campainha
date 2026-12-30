@@ -15,6 +15,8 @@ import ringDoorbell from '../../services/ringDoorbell.js';
 import requestUserLocation from '../../utils/requestUserLocation.js';
 import './DoorbellPage.css';
 
+const NOT_FOUND_VALUE = '__NOT_FOUND__';
+
 export default function DoorbellPage() {
   const [searchParams] = useSearchParams();
   const qrToken = searchParams.get('k') || '';
@@ -24,7 +26,6 @@ export default function DoorbellPage() {
   const [selectedApartment, setSelectedApartment] = useState('');
   const [aptError, setAptError] = useState('');
   const [message, setMessage] = useState('');
-  const [broadcastMode, setBroadcastMode] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [activeChat, setActiveChat] = useState(null);
@@ -35,7 +36,7 @@ export default function DoorbellPage() {
   );
 
   const hasRegisteredUnits = blocksWithResidents.length > 0;
-  const isBroadcast = broadcastMode || (!loading && !hasRegisteredUnits);
+  const isBroadcast = selectedApartment === NOT_FOUND_VALUE || (!loading && !hasRegisteredUnits);
 
   const effectiveBlockId = useMemo(() => {
     if (selectedBlock && blocksWithResidents.some((block) => block.id === selectedBlock)) {
@@ -69,7 +70,7 @@ export default function DoorbellPage() {
     setSubmitError('');
 
     if (!isBroadcast && (!currentBlock?.id || !selectedApartment)) {
-      setAptError('Escolha o apartamento registrado ou clique em "Não encontrei".');
+      setAptError('Selecione um apartamento ou a opção "Não encontrei meu apartamento".');
       return;
     }
 
@@ -110,7 +111,7 @@ export default function DoorbellPage() {
     setActiveChat(null);
     setSubmitError('');
     setMessage('');
-    setBroadcastMode(false);
+    setSelectedApartment('');
   };
 
   const shellClass = activeChat ? 'app-shell app-shell-medium' : 'app-shell app-shell-wide';
@@ -143,14 +144,7 @@ export default function DoorbellPage() {
                 />
               ) : null}
 
-              {!loading && !hasRegisteredUnits && (!config.requireQrToken || config.qrTokenValid) ? (
-                <FeedbackAlert
-                  variant="info"
-                  message="Ainda não há apartamentos específicos registrados. Você pode enviar um aviso geral abaixo."
-                />
-              ) : null}
-
-              {!isBroadcast && hasRegisteredUnits ? (
+              {hasRegisteredUnits ? (
                 <>
                   <BlockSelector
                     blocks={blocksWithResidents}
@@ -164,29 +158,19 @@ export default function DoorbellPage() {
                     onChange={handleApartmentChange}
                     onBlur={() => {
                       if (!selectedApartment) {
-                        setAptError('Escolha o apartamento registrado ou clique em "Não encontrei".');
+                        setAptError(
+                          'Selecione um apartamento ou a opção "Não encontrei meu apartamento".'
+                        );
                       }
                     }}
                     error={aptError}
+                    includeNotFoundOption
+                    notFoundValue={NOT_FOUND_VALUE}
                   />
                 </>
               ) : null}
 
-              {!loading && (hasRegisteredUnits || isBroadcast) ? (
-                <NotFoundNotice
-                  active={isBroadcast}
-                  canCancel={hasRegisteredUnits}
-                  onActivate={() => {
-                    setBroadcastMode(true);
-                    setAptError('');
-                    setSubmitError('');
-                  }}
-                  onCancel={() => {
-                    setBroadcastMode(false);
-                    setSubmitError('');
-                  }}
-                />
-              ) : null}
+              {!loading && isBroadcast ? <NotFoundNotice active /> : null}
 
               <LocationGateNotice enabled={config.requireLocation} />
             </div>
@@ -207,7 +191,7 @@ export default function DoorbellPage() {
                 {submitting
                   ? 'Tocando campainha...'
                   : isBroadcast
-                    ? 'Avisar todos os moradores'
+                    ? 'Avisar moradores'
                     : 'Tocar campainha'}
               </button>
 

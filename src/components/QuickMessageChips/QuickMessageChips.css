@@ -1,29 +1,44 @@
 .quick-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
 }
 
 .quick-chip {
-  min-height: 40px;
-  padding: 0.4rem 0.875rem;
-  border-radius: var(--radius-pill);
+  min-height: 48px;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
   background-color: var(--color-surface-muted);
-  color: var(--color-text);
+  color: var(--color-navy);
   font-size: 0.875rem;
-  font-weight: 500;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.quick-chip-icon {
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .quick-chip:hover {
   background-color: var(--color-accent-soft);
-  border-color: var(--color-accent);
+  border-color: var(--color-border-strong);
+}
+
+.quick-chip:active {
+  transform: scale(0.985);
 }
 
 .quick-chip-active {
   background-color: var(--color-accent-soft);
-  border-color: var(--color-accent);
-  color: var(--color-info-text);
-  font-weight: 600;
+  border-color: var(--color-primary);
+  color: var(--color-navy);
+  box-shadow: 0 0 0 1px var(--color-primary);
 }
