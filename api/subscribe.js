@@ -71,7 +71,12 @@ export default async function handler(req, res) {
 
   const previousUnitKey = await redis.get(subIndexKey);
   if (previousUnitKey && previousUnitKey !== unitResult.unitKey) {
-    await redis.hdel(`unit:${previousUnitKey}`, subId);
+    const prevHashKey = `unit:${previousUnitKey}`;
+    await redis.hdel(prevHashKey, subId);
+    const remainingPrev = await redis.hlen(prevHashKey);
+    if (remainingPrev === 0) {
+      await redis.srem('registered_units', previousUnitKey);
+    }
   }
 
   const currentCount = await redis.hlen(targetHashKey);
@@ -88,6 +93,7 @@ export default async function handler(req, res) {
   });
 
   await redis.hset(targetHashKey, { [subId]: record });
+  await redis.sadd('registered_units', unitResult.unitKey);
   await redis.set(subIndexKey, unitResult.unitKey);
   await redis.del(failedKey);
 

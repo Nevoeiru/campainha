@@ -35,7 +35,12 @@ export default async function handler(req, res) {
   const unitKey = await redis.get(subIndexKey);
 
   if (unitKey) {
-    await redis.hdel(`unit:${unitKey}`, subId);
+    const hashKey = `unit:${unitKey}`;
+    await redis.hdel(hashKey, subId);
+    const remaining = await redis.hlen(hashKey);
+    if (remaining === 0) {
+      await redis.srem('registered_units', unitKey);
+    }
   }
   await redis.del(subIndexKey);
 

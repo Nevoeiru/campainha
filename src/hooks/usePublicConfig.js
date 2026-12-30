@@ -18,6 +18,13 @@ export default function usePublicConfig() {
           ...prev,
           buildingName: data.buildingName || prev.buildingName,
           blocks: Array.isArray(data.blocks) && data.blocks.length > 0 ? data.blocks : prev.blocks,
+          registeredBlocks: Array.isArray(data.registeredBlocks)
+            ? data.registeredBlocks
+            : prev.registeredBlocks,
+          totalRegisteredUnits:
+            typeof data.totalRegisteredUnits === 'number'
+              ? data.totalRegisteredUnits
+              : prev.totalRegisteredUnits,
           requireLocation: Boolean(data.requireLocation),
           requireQrToken: Boolean(data.requireQrToken),
           vapidPublicKey: data.vapidPublicKey || prev.vapidPublicKey,

@@ -1,12 +1,14 @@
 import getBuildingConfig from './getBuildingConfig.js';
 
+const APARTMENT_PATTERN = /^[A-Za-z0-9-]{1,10}$/;
+
 export default function validateUnit(blockId, apartment) {
   if (typeof blockId !== 'string' || typeof apartment !== 'string') {
-    return { valid: false, error: 'Selecione o bloco e o apartamento.' };
+    return { valid: false, error: 'Selecione o bloco e informe o apartamento.' };
   }
 
   const normalizedBlock = blockId.trim();
-  const normalizedApartment = apartment.trim();
+  const normalizedApartment = apartment.trim().toUpperCase();
   const { blocks } = getBuildingConfig();
 
   const block = blocks.find((entry) => entry.id === normalizedBlock);
@@ -14,8 +16,11 @@ export default function validateUnit(blockId, apartment) {
     return { valid: false, error: 'Bloco inválido.' };
   }
 
-  if (!block.apartments.includes(normalizedApartment)) {
-    return { valid: false, error: 'Apartamento inválido para o bloco selecionado.' };
+  if (!APARTMENT_PATTERN.test(normalizedApartment)) {
+    return {
+      valid: false,
+      error: 'Informe um número de apartamento válido (1 a 10 letras ou números).',
+    };
   }
 
   return {

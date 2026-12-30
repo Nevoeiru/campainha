@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import AccessCodeInput from '../../components/AccessCodeInput/AccessCodeInput.jsx';
-import ApartmentSelector from '../../components/ApartmentSelector/ApartmentSelector.jsx';
+import ApartmentInput from '../../components/ApartmentInput/ApartmentInput.jsx';
 import AppHeader from '../../components/AppHeader/AppHeader.jsx';
 import BlockSelector from '../../components/BlockSelector/BlockSelector.jsx';
 import FeedbackAlert from '../../components/FeedbackAlert/FeedbackAlert.jsx';
@@ -22,18 +22,13 @@ export default function ResidentPage() {
   const [accessCode, setAccessCode] = useState('');
   const [codeError, setCodeError] = useState('');
   const [selectedBlock, setSelectedBlock] = useState('');
-  const [selectedApartment, setSelectedApartment] = useState('');
+  const [apartment, setApartment] = useState('');
   const [aptError, setAptError] = useState('');
 
   const effectiveBlockId = selectedBlock || config.blocks[0]?.id || '';
-  const currentBlock = useMemo(
-    () => config.blocks.find((block) => block.id === effectiveBlockId) || config.blocks[0],
-    [config.blocks, effectiveBlockId]
-  );
 
   const handleBlockChange = (nextBlockId) => {
     setSelectedBlock(nextBlockId);
-    setSelectedApartment('');
     setAptError('');
     push.clearMessages();
   };
@@ -48,15 +43,16 @@ export default function ResidentPage() {
       return;
     }
 
-    if (!selectedApartment) {
-      setAptError('Selecione seu apartamento.');
+    const cleanApartment = apartment.trim().toUpperCase();
+    if (!cleanApartment) {
+      setAptError('Digite o número do seu apartamento.');
       return;
     }
 
     const ok = await push.activate({
       accessCode: accessCode.trim(),
-      block: currentBlock.id,
-      apartment: selectedApartment,
+      block: effectiveBlockId,
+      apartment: cleanApartment,
     });
 
     if (ok) {
@@ -132,18 +128,17 @@ export default function ResidentPage() {
                 onChange={handleBlockChange}
               />
 
-              <ApartmentSelector
-                apartments={currentBlock?.apartments || []}
-                value={selectedApartment}
+              <ApartmentInput
+                value={apartment}
                 onChange={(value) => {
-                  setSelectedApartment(value);
-                  if (value) {
+                  setApartment(value);
+                  if (value.trim()) {
                     setAptError('');
                   }
                 }}
                 onBlur={() => {
-                  if (!selectedApartment) {
-                    setAptError('Selecione seu apartamento.');
+                  if (!apartment.trim()) {
+                    setAptError('Digite o número do seu apartamento.');
                   }
                 }}
                 error={aptError}
