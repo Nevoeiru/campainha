@@ -5,7 +5,7 @@ import WrenchIcon from '../../icons/WrenchIcon.jsx';
 import './QuickMessageChips.css';
 
 const PRESET_MESSAGES = [
-  { label: 'Entrega', message: 'Entrega de comida na portaria.', Icon: ShoppingBagIcon },
+  { label: 'Comida / iFood', message: 'Entrega de comida na portaria.', Icon: ShoppingBagIcon },
   { label: 'Encomenda', message: 'Encomenda / Correios na portaria.', Icon: PackageIcon },
   { label: 'Visita', message: 'Visita aguardando na portaria.', Icon: UserIcon },
   { label: 'Serviço', message: 'Prestador de serviço na portaria.', Icon: WrenchIcon },
