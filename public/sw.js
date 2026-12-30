@@ -1,6 +1,6 @@
 const QUICK_ACTION_MESSAGES = {
-  coming: 'Já estou descendo',
-  leave: 'Pode deixar na portaria',
+  coming: 'Já estou indo',
+  neighbor: 'Um vizinho irá receber',
 };
 
 self.addEventListener('install', () => {
@@ -37,8 +37,8 @@ self.addEventListener('push', (event) => {
     vibrate: [200, 100, 200, 100, 250],
     data: { url, ringId, replyToken },
     actions: [
-      { action: 'coming', title: 'Já estou descendo' },
-      { action: 'leave', title: 'Deixar na portaria' },
+      { action: 'coming', title: 'Já estou indo' },
+      { action: 'neighbor', title: 'Um vizinho irá receber' },
     ],
   };
 

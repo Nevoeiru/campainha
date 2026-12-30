@@ -44,25 +44,41 @@
 }
 
 .chat-quick-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
 }
 
 .chat-quick-btn {
-  min-height: 36px;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border-strong);
-  background-color: var(--color-surface);
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-muted);
   color: var(--color-navy);
   font-size: 0.8125rem;
   font-weight: 600;
-  transition: background-color 140ms ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.chat-quick-icon {
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .chat-quick-btn:hover:not(:disabled) {
   background-color: var(--color-accent-soft);
+  border-color: var(--color-border-strong);
+}
+
+.chat-quick-btn:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .chat-quick-btn:disabled {

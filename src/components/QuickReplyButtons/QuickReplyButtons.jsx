@@ -3,9 +3,9 @@ import MessageIcon from '../../icons/MessageIcon.jsx';
 import './QuickReplyButtons.css';
 
 const QUICK_REPLIES = [
-  'Já estou descendo',
-  'Pode deixar na portaria',
-  'Só um momento, por favor',
+  'Já estou indo',
+  'Um vizinho irá receber',
+  'Só um momento',
   'Não posso atender agora',
 ];
 

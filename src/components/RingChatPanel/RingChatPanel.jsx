@@ -1,17 +1,19 @@
 import useRingChat from '../../hooks/useRingChat.js';
+import BellOffIcon from '../../icons/BellOffIcon.jsx';
 import CheckCircleIcon from '../../icons/CheckCircleIcon.jsx';
 import ClockIcon from '../../icons/ClockIcon.jsx';
 import RefreshIcon from '../../icons/RefreshIcon.jsx';
+import UsersIcon from '../../icons/UsersIcon.jsx';
 import ChatComposer from '../ChatComposer/ChatComposer.jsx';
 import ChatMessageList from '../ChatMessageList/ChatMessageList.jsx';
 import FeedbackAlert from '../FeedbackAlert/FeedbackAlert.jsx';
 import './RingChatPanel.css';
 
 const RESIDENT_QUICK_REPLIES = [
-  'Já estou descendo',
-  'Pode deixar na portaria',
-  'Só um momento',
-  'Não posso atender agora',
+  { text: 'Já estou indo', Icon: CheckCircleIcon },
+  { text: 'Um vizinho irá receber', Icon: UsersIcon },
+  { text: 'Só um momento', Icon: ClockIcon },
+  { text: 'Não posso atender agora', Icon: BellOffIcon },
 ];
 
 function formatCountdown(seconds) {
@@ -64,15 +66,18 @@ export default function RingChatPanel({
 
       {role === 'resident' && !isExpired ? (
         <div className="chat-quick-row" role="group" aria-label="Respostas rápidas">
-          {RESIDENT_QUICK_REPLIES.map((preset) => (
+          {RESIDENT_QUICK_REPLIES.map(({ text, Icon }) => (
             <button
-              key={preset}
+              key={text}
               type="button"
               className="chat-quick-btn"
               disabled={chat.sending}
-              onClick={() => chat.sendMessage(preset)}
+              onClick={() => chat.sendMessage(text)}
             >
-              {preset}
+              <span className="chat-quick-icon" aria-hidden="true">
+                <Icon size={16} />
+              </span>
+              <span>{text}</span>
             </button>
           ))}
         </div>
