@@ -4,6 +4,7 @@ import AccessCodeInput from '../../components/AccessCodeInput/AccessCodeInput.js
 import ApartmentInput from '../../components/ApartmentInput/ApartmentInput.jsx';
 import AppHeader from '../../components/AppHeader/AppHeader.jsx';
 import BlockSelector from '../../components/BlockSelector/BlockSelector.jsx';
+import DeviceSetupChecklist from '../../components/DeviceSetupChecklist/DeviceSetupChecklist.jsx';
 import FeedbackAlert from '../../components/FeedbackAlert/FeedbackAlert.jsx';
 import IosInstallGuide from '../../components/IosInstallGuide/IosInstallGuide.jsx';
 import MobileQrCard from '../../components/MobileQrCard/MobileQrCard.jsx';
@@ -127,6 +128,8 @@ export default function ResidentPage() {
                 em vários dispositivos do mesmo apartamento.
               </p>
             )}
+
+            <DeviceSetupChecklist />
 
             <form className="app-form" onSubmit={handleSubmit} noValidate>
               <AccessCodeInput
