@@ -39,7 +39,7 @@ export default function ApartmentSelector({
         ))}
         {includeNotFoundOption ? (
           <optgroup label="Não está na lista?">
-            <option value={notFoundValue}>Não encontrei meu apartamento</option>
+            <option value={notFoundValue}>Não encontrei o apartamento</option>
           </optgroup>
         ) : null}
       </select>

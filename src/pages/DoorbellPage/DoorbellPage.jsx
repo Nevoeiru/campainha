@@ -70,7 +70,7 @@ export default function DoorbellPage() {
     setSubmitError('');
 
     if (!isBroadcast && (!currentBlock?.id || !selectedApartment)) {
-      setAptError('Selecione um apartamento ou a opção "Não encontrei meu apartamento".');
+      setAptError('Selecione um apartamento ou a opção "Não encontrei o apartamento".');
       return;
     }
 
@@ -159,7 +159,7 @@ export default function DoorbellPage() {
                     onBlur={() => {
                       if (!selectedApartment) {
                         setAptError(
-                          'Selecione um apartamento ou a opção "Não encontrei meu apartamento".'
+                          'Selecione um apartamento ou a opção "Não encontrei o apartamento".'
                         );
                       }
                     }}
