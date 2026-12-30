@@ -64,7 +64,7 @@ export default function useDeviceReadiness() {
     const handleAppInstalled = () => {
       setInstallPrompt(null);
       setIsStandalone(true);
-      setFeedback({ variant: 'success', message: 'App instalado neste dispositivo!' });
+      setFeedback({ variant: 'success', message: 'Atalho adicionado à tela inicial!' });
     };
 
     const mediaQuery = window.matchMedia?.('(display-mode: standalone)');

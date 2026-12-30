@@ -2,7 +2,7 @@ import { useState } from 'react';
 import useDeviceReadiness from '../../hooks/useDeviceReadiness.js';
 import BellIcon from '../../icons/BellIcon.jsx';
 import CopyIcon from '../../icons/CopyIcon.jsx';
-import DownloadIcon from '../../icons/DownloadIcon.jsx';
+import PlusSquareIcon from '../../icons/PlusSquareIcon.jsx';
 import ShieldCheckIcon from '../../icons/ShieldCheckIcon.jsx';
 import FeedbackAlert from '../FeedbackAlert/FeedbackAlert.jsx';
 import './DeviceSetupChecklist.css';
@@ -95,7 +95,7 @@ export default function DeviceSetupChecklist() {
         </li>
         {readiness.isStandalone || readiness.canInstallPwa ? (
           <li className="setup-row">
-            <span>App instalado</span>
+            <span>Atalho na tela inicial</span>
             <span
               className={
                 readiness.isStandalone
@@ -141,8 +141,8 @@ export default function DeviceSetupChecklist() {
             onClick={readiness.promptInstallPwa}
             disabled={readiness.busy}
           >
-            <DownloadIcon size={16} />
-            Instalar app neste dispositivo
+            <PlusSquareIcon size={16} />
+            Adicionar atalho à tela inicial
           </button>
         ) : null}
       </div>
