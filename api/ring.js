@@ -121,7 +121,7 @@ export default async function handler(req, res) {
 
     targetUnitKeys = (await redis.smembers('registered_units')) || [];
     unitLabel = 'Todos os moradores';
-    pushTitle = 'Campainha — Aviso geral (Portaria)';
+    pushTitle = 'Campainha · Aviso geral';
     defaultBody = 'Um visitante não encontrou o apartamento na lista.';
   } else {
     const unitResult = validateUnit(block, apartment);
@@ -151,7 +151,7 @@ export default async function handler(req, res) {
 
     targetUnitKeys = [unitResult.unitKey];
     unitLabel = `${unitResult.blockLabel}, Apto ${unitResult.apartment}`;
-    pushTitle = `Campainha — ${unitLabel}`;
+    pushTitle = `Campainha · ${unitResult.blockLabel}, ${unitResult.apartment}`;
     defaultBody = 'Alguém está chamando na portaria.';
   }
 
@@ -215,7 +215,7 @@ export default async function handler(req, res) {
               keys: subscription.keys,
             },
             pushPayload,
-            { TTL: CHAT_TTL_SECONDS }
+            { TTL: CHAT_TTL_SECONDS, urgency: 'high' }
           );
         } catch (err) {
           if (err?.statusCode === 404 || err?.statusCode === 410) {

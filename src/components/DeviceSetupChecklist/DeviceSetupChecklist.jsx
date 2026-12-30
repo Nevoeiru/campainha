@@ -42,8 +42,8 @@ function getDeviceTip(env) {
   }
   if (env.os === 'android') {
     return (
-      'No Android, funciona mesmo com o navegador fechado. Se houver atraso, desative a economia ' +
-      'de bateria restrita para o Chrome/Edge.'
+      'No Android, funciona mesmo com o navegador fechado. Para aparecer como pop-up no topo da ' +
+      'tela, segure em cima de uma notificação e ative "Pop-up / Flutuante".'
     );
   }
   if (env.os === 'ios') {

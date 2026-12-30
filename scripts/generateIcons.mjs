@@ -107,7 +107,59 @@ function sampleIconPixel(nx, ny, size) {
   return color;
 }
 
-function createPngBuffer(size) {
+function sampleBadgePixel(nx, ny, size) {
+  const aa = 1.6 / size;
+
+  // Bell dome + body silhouette (white on transparent background for Android status/badge mask)
+  const domeCy = 0.41;
+  const domeR = 0.25;
+  let inside = false;
+
+  if (ny <= domeCy && Math.hypot(nx - 0.5, ny - domeCy) <= domeR) {
+    inside = true;
+  }
+
+  // Trapezoid body from dome sides out to brim
+  if (ny >= domeCy && ny <= 0.66) {
+    const t = (ny - domeCy) / (0.66 - domeCy);
+    const halfWidth = domeR + t * 0.08;
+    if (Math.abs(nx - 0.5) <= halfWidth) {
+      inside = true;
+    }
+  }
+
+  // Flared brim base
+  if (ny >= 0.63 && ny <= 0.72 && Math.abs(nx - 0.5) <= 0.37) {
+    inside = true;
+  }
+
+  // Top handle circle
+  if (Math.hypot(nx - 0.5, ny - 0.14) <= 0.065) {
+    inside = true;
+  }
+
+  // Bottom clapper
+  if (ny >= 0.74 && Math.hypot(nx - 0.5, ny - 0.77) <= 0.095) {
+    inside = true;
+  }
+
+  // Smooth edge alpha approximation using ring distance to main shapes
+  const dDome = ny <= domeCy ? Math.hypot(nx - 0.5, ny - domeCy) - domeR : 1;
+  const dHandle = Math.hypot(nx - 0.5, ny - 0.14) - 0.065;
+  const dClapper = ny >= 0.72 ? Math.hypot(nx - 0.5, ny - 0.77) - 0.095 : 1;
+  const minEdge = Math.min(dDome, dHandle, dClapper);
+
+  if (inside) {
+    return [255, 255, 255, 255];
+  }
+  const edgeAlpha = Math.max(0, Math.min(1, 1 - minEdge / aa));
+  if (edgeAlpha > 0) {
+    return [255, 255, 255, Math.round(edgeAlpha * 255)];
+  }
+  return [255, 255, 255, 0];
+}
+
+function createPngBuffer(size, sampler = sampleIconPixel) {
   const stride = size * 4 + 1;
   const raw = Buffer.alloc(stride * size);
 
@@ -118,12 +170,12 @@ function createPngBuffer(size) {
 
     for (let x = 0; x < size; x += 1) {
       const nx = (x + 0.5) / size;
-      const [r, g, b] = sampleIconPixel(nx, ny, size);
+      const rgba = sampler(nx, ny, size);
       const pxOffset = rowOffset + 1 + x * 4;
-      raw[pxOffset] = r;
-      raw[pxOffset + 1] = g;
-      raw[pxOffset + 2] = b;
-      raw[pxOffset + 3] = 255;
+      raw[pxOffset] = rgba[0];
+      raw[pxOffset + 1] = rgba[1];
+      raw[pxOffset + 2] = rgba[2];
+      raw[pxOffset + 3] = rgba.length === 4 ? rgba[3] : 255;
     }
   }
 
@@ -148,14 +200,15 @@ function createPngBuffer(size) {
 function generateAllIcons() {
   mkdirSync(iconsDir, { recursive: true });
   const targets = [
-    { file: 'icon-192.png', size: 192 },
-    { file: 'icon-512.png', size: 512 },
-    { file: 'apple-touch-icon.png', size: 180 },
+    { file: 'icon-192.png', size: 192, sampler: sampleIconPixel },
+    { file: 'icon-512.png', size: 512, sampler: sampleIconPixel },
+    { file: 'apple-touch-icon.png', size: 180, sampler: sampleIconPixel },
+    { file: 'badge-96.png', size: 96, sampler: sampleBadgePixel },
   ];
 
   for (const target of targets) {
     const outPath = resolve(iconsDir, target.file);
-    writeFileSync(outPath, createPngBuffer(target.size));
+    writeFileSync(outPath, createPngBuffer(target.size, target.sampler));
     console.log(`Generated ${outPath} (${target.size}x${target.size})`);
   }
 }

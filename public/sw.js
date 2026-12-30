@@ -30,15 +30,17 @@ self.addEventListener('push', (event) => {
   const options = {
     body,
     icon: '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
+    badge: '/icons/badge-96.png',
     tag: ringId ? `campainha-${ringId}` : 'campainha-geral',
     renotify: true,
     requireInteraction: true,
-    vibrate: [200, 100, 200, 100, 250],
+    silent: false,
+    vibrate: [250, 120, 250, 120, 300],
+    timestamp: Date.now(),
     data: { url, ringId, replyToken },
     actions: [
-      { action: 'coming', title: 'Já estou indo' },
-      { action: 'neighbor', title: 'Um vizinho irá receber' },
+      { action: 'coming', title: 'Já vou' },
+      { action: 'neighbor', title: 'Vizinho' },
     ],
   };
 
@@ -46,18 +48,30 @@ self.addEventListener('push', (event) => {
 });
 
 async function openReplyPage(targetPath) {
-  const safePath = targetPath && targetPath.startsWith('/') ? targetPath : '/imaculadaconceicao/responder';
+  const safePath =
+    targetPath && targetPath.startsWith('/') ? targetPath : '/imaculadaconceicao/responder';
   const targetUrl = new URL(safePath, self.location.origin).href;
-  const windowClients = await self.clients.matchAll({
-    type: 'window',
-    includeUncontrolled: true,
-  });
 
-  for (const client of windowClients) {
-    if ('focus' in client && client.url.startsWith(self.location.origin)) {
-      await client.navigate(targetUrl);
-      return client.focus();
+  try {
+    const windowClients = await self.clients.matchAll({
+      type: 'window',
+      includeUncontrolled: true,
+    });
+
+    for (const client of windowClients) {
+      if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+        try {
+          if ('navigate' in client) {
+            await client.navigate(targetUrl);
+          }
+          return await client.focus();
+        } catch {
+          // Fall through to openWindow if backgrounded tab rejects navigate/focus
+        }
+      }
     }
+  } catch {
+    // Ignore matchAll failures and fall back to openWindow
   }
 
   return self.clients.openWindow(targetUrl);
@@ -84,8 +98,9 @@ self.addEventListener('notificationclick', (event) => {
             return openReplyPage(data.url);
           }
           return self.registration.showNotification('Resposta enviada', {
-            body: `Aviso enviado para a portaria: "${actionMessage}"`,
+            body: `"${actionMessage}"`,
             icon: '/icons/icon-192.png',
+            badge: '/icons/badge-96.png',
             tag: `campainha-reply-${data.ringId}`,
           });
         })
