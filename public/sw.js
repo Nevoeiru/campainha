@@ -23,7 +23,7 @@ self.addEventListener('push', (event) => {
 
   const title = payload.title || 'Campainha tocando';
   const body = payload.body || 'Alguém está chamando na portaria.';
-  const url = payload.url || '/responder';
+  const url = payload.url || '/imaculadaconceicao/responder';
   const ringId = payload.ringId || '';
   const replyToken = payload.replyToken || '';
 
@@ -46,7 +46,7 @@ self.addEventListener('push', (event) => {
 });
 
 async function openReplyPage(targetPath) {
-  const safePath = targetPath && targetPath.startsWith('/') ? targetPath : '/responder';
+  const safePath = targetPath && targetPath.startsWith('/') ? targetPath : '/imaculadaconceicao/responder';
   const targetUrl = new URL(safePath, self.location.origin).href;
   const windowClients = await self.clients.matchAll({
     type: 'window',

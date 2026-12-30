@@ -161,9 +161,12 @@ export default function DoorbellPage() {
       </section>
 
       <footer className="app-footer">
+        <Link to="/imaculadaconceicao" className="app-footer-link">
+          Voltar ao início
+        </Link>
         <span>
           É morador?{' '}
-          <Link to="/morador" className="app-footer-link">
+          <Link to="/imaculadaconceicao/morador" className="app-footer-link">
             Ativar notificações
           </Link>
         </span>

@@ -121,7 +121,7 @@ export default async function handler(req, res) {
     const pushPayload = JSON.stringify({
       title: `Campainha — ${unitResult.blockLabel}, Apto ${unitResult.apartment}`,
       body: cleanMessage || 'Alguém está chamando na portaria.',
-      url: `/responder?id=${ringId}&t=${encodeURIComponent(replyToken)}`,
+      url: `/imaculadaconceicao/responder?id=${ringId}&t=${encodeURIComponent(replyToken)}`,
       ringId,
       replyToken,
     });

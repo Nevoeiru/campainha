@@ -19,7 +19,7 @@ const DEFAULT_APARTMENTS = [
 
 export default function getDefaultBuildingConfig() {
   return {
-    buildingName: 'Portaria Digital',
+    buildingName: 'Condomínio Imaculada Conceição',
     blocks: [
       { id: 'A', label: 'Bloco A', apartments: DEFAULT_APARTMENTS },
       { id: 'B', label: 'Bloco B', apartments: DEFAULT_APARTMENTS },

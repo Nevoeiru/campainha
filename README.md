@@ -6,9 +6,11 @@ Os visitantes tocam a campainha sem ver nome ou telefone de nenhum morador, e os
 
 ## Rotas
 
-- `/` — **Tela da Portaria (QR Code público):** seleciona bloco, apartamento, mensagem opcional e toca a campainha. Exibe a resposta do morador em tempo real.
-- `/morador` — **Área do Morador:** protegida por senha do prédio (`RESIDENT_ACCESS_CODE`), com guia automático para iPhone (Adicionar à Tela de Início).
-- `/responder` — **Resposta Rápida:** aberta ao tocar na notificação para responder com um clique (`"Já estou descendo"`, `"Pode deixar na portaria"`, etc.) ou recado personalizado.
+- `/imaculadaconceicao` — **Tela Inicial:** escolha entre **Sou morador** e **Não sou morador**.
+- `/imaculadaconceicao/visitante` — **Tela do Visitante (portaria):** seleciona bloco, apartamento, mensagem opcional e toca a campainha. Exibe a resposta do morador em tempo real.
+- `/imaculadaconceicao/morador` — **Área do Morador:** protegida por senha do prédio (`RESIDENT_ACCESS_CODE`), com guia automático para iPhone (Adicionar à Tela de Início).
+- `/imaculadaconceicao/responder` — **Resposta Rápida:** aberta ao tocar na notificação para responder com um clique (`"Já estou descendo"`, `"Pode deixar na portaria"`, etc.) ou recado personalizado.
+- `/` — redireciona automaticamente para `/imaculadaconceicao`.
 
 ## Segurança (repositório público)
 

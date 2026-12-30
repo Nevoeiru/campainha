@@ -1,13 +1,13 @@
 {
-  "name": "Campainha do Condomínio",
+  "name": "Campainha Digital — Imaculada Conceição",
   "short_name": "Campainha",
-  "description": "Receba alertas da portaria direto nas notificações do celular, sem expor seu número.",
-  "start_url": "/morador",
+  "description": "Receba alertas da portaria do Condomínio Imaculada Conceição direto nas notificações do celular.",
+  "start_url": "/imaculadaconceicao/morador",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f8fafc",
-  "theme_color": "#0f172a",
+  "background_color": "#eff6ff",
+  "theme_color": "#1d4ed8",
   "lang": "pt-BR",
   "icons": [
     {

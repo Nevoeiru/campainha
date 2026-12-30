@@ -66,7 +66,7 @@ export default function ReplyPage() {
       </section>
 
       <footer className="app-footer">
-        <Link to="/morador" className="app-footer-link">
+        <Link to="/imaculadaconceicao/morador" className="app-footer-link">
           Gerenciar minhas notificações
         </Link>
       </footer>

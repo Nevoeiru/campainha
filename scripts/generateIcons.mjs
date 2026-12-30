@@ -6,9 +6,9 @@ import { deflateSync } from 'node:zlib';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const iconsDir = resolve(__dirname, '../public/icons');
 
-const BG = [15, 23, 42]; // #0f172a
+const BG = [29, 78, 216]; // #1d4ed8
 const FG = [248, 250, 252]; // #f8fafc
-const ACCENT = [56, 189, 248]; // #38bdf8
+const ACCENT = [147, 197, 253]; // #93c5fd
 
 const CRC_TABLE = new Uint32Array(256).map((_, index) => {
   let c = index;

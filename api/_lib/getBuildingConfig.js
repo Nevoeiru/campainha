@@ -23,7 +23,7 @@ const DEFAULT_BLOCKS = [
 ];
 
 export default function getBuildingConfig() {
-  const buildingName = (process.env.BUILDING_NAME || 'Portaria Digital').trim();
+  const buildingName = (process.env.BUILDING_NAME || 'Condomínio Imaculada Conceição').trim();
   const rawConfig = process.env.BUILDING_CONFIG;
 
   if (!rawConfig) {

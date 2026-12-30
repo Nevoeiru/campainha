@@ -167,8 +167,11 @@ export default function ResidentPage() {
       </section>
 
       <footer className="app-footer">
-        <Link to="/" className="app-footer-link">
-          Ir para tela da portaria
+        <Link to="/imaculadaconceicao" className="app-footer-link">
+          Voltar ao início
+        </Link>
+        <Link to="/imaculadaconceicao/visitante" className="app-footer-link">
+          Ir para tela de visitante
         </Link>
       </footer>
     </main>
