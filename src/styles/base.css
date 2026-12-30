@@ -19,6 +19,36 @@ body {
   gap: var(--space-4);
 }
 
+.app-shell-medium {
+  max-width: 440px;
+}
+
+.app-shell-wide {
+  max-width: 440px;
+}
+
+@media (min-width: 860px) {
+  body {
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-6);
+  }
+
+  .app-shell-medium {
+    max-width: 660px;
+  }
+
+  .app-shell-wide {
+    max-width: 960px;
+    padding-block: var(--space-4);
+  }
+
+  .app-shell-wide .app-card,
+  .app-shell-medium .app-card {
+    padding: var(--space-6);
+  }
+}
+
 .app-card {
   background-color: var(--color-surface);
   border: 1px solid #dbeafe;
@@ -143,5 +173,13 @@ a:focus-visible {
   .primary-button,
   .secondary-button {
     min-height: 52px;
+  }
+}
+
+@media (min-width: 860px) {
+  .app-footer {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-5);
   }
 }

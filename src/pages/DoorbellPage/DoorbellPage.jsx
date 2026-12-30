@@ -113,8 +113,10 @@ export default function DoorbellPage() {
     setBroadcastMode(false);
   };
 
+  const shellClass = activeChat ? 'app-shell app-shell-medium' : 'app-shell app-shell-wide';
+
   return (
-    <main className="app-shell">
+    <main className={shellClass}>
       <AppHeader
         icon={<BellIcon size={24} />}
         title={config.buildingName}
@@ -132,75 +134,80 @@ export default function DoorbellPage() {
             onReset={handleReset}
           />
         ) : (
-          <form className="app-form" onSubmit={handleSubmit} noValidate>
-            {!loading && !hasRegisteredUnits ? (
-              <FeedbackAlert
-                variant="info"
-                message="Ainda não há apartamentos específicos registrados. Você pode enviar um aviso geral abaixo."
-              />
-            ) : null}
-
-            {!isBroadcast && hasRegisteredUnits ? (
-              <>
-                <BlockSelector
-                  blocks={blocksWithResidents}
-                  value={effectiveBlockId}
-                  onChange={handleBlockChange}
+          <form className="doorbell-grid" onSubmit={handleSubmit} noValidate>
+            <div className="doorbell-col">
+              {!loading && !hasRegisteredUnits ? (
+                <FeedbackAlert
+                  variant="info"
+                  message="Ainda não há apartamentos específicos registrados. Você pode enviar um aviso geral abaixo."
                 />
+              ) : null}
 
-                <ApartmentSelector
-                  apartments={currentBlock?.apartments || []}
-                  value={selectedApartment}
-                  onChange={handleApartmentChange}
-                  onBlur={() => {
-                    if (!selectedApartment) {
-                      setAptError('Escolha o apartamento registrado ou clique em "Não encontrei".');
-                    }
+              {!isBroadcast && hasRegisteredUnits ? (
+                <>
+                  <BlockSelector
+                    blocks={blocksWithResidents}
+                    value={effectiveBlockId}
+                    onChange={handleBlockChange}
+                  />
+
+                  <ApartmentSelector
+                    apartments={currentBlock?.apartments || []}
+                    value={selectedApartment}
+                    onChange={handleApartmentChange}
+                    onBlur={() => {
+                      if (!selectedApartment) {
+                        setAptError('Escolha o apartamento registrado ou clique em "Não encontrei".');
+                      }
+                    }}
+                    error={aptError}
+                  />
+                </>
+              ) : null}
+
+              {!loading && (hasRegisteredUnits || isBroadcast) ? (
+                <NotFoundNotice
+                  active={isBroadcast}
+                  canCancel={hasRegisteredUnits}
+                  onActivate={() => {
+                    setBroadcastMode(true);
+                    setAptError('');
+                    setSubmitError('');
                   }}
-                  error={aptError}
+                  onCancel={() => {
+                    setBroadcastMode(false);
+                    setSubmitError('');
+                  }}
                 />
-              </>
-            ) : null}
+              ) : null}
 
-            {!loading && (hasRegisteredUnits || isBroadcast) ? (
-              <NotFoundNotice
-                active={isBroadcast}
-                canCancel={hasRegisteredUnits}
-                onActivate={() => {
-                  setBroadcastMode(true);
-                  setAptError('');
-                  setSubmitError('');
-                }}
-                onCancel={() => {
-                  setBroadcastMode(false);
-                  setSubmitError('');
-                }}
-              />
-            ) : null}
-
-            <div className="doorbell-section">
-              <MessageInput value={message} onChange={setMessage} />
-              <QuickMessageChips
-                selectedMessage={message}
-                onSelect={(preset) => setMessage(preset)}
-              />
+              <LocationGateNotice enabled={config.requireLocation} />
             </div>
 
-            <LocationGateNotice enabled={config.requireLocation} />
-            <FeedbackAlert variant="error" message={submitError} />
+            <div className="doorbell-col doorbell-col-right">
+              <div className="doorbell-section">
+                <MessageInput value={message} onChange={setMessage} />
+                <QuickMessageChips
+                  selectedMessage={message}
+                  onSelect={(preset) => setMessage(preset)}
+                />
+              </div>
 
-            <button type="submit" className="primary-button" disabled={submitting}>
-              <BellIcon size={20} />
-              {submitting
-                ? 'Tocando campainha...'
-                : isBroadcast
-                  ? 'Avisar todos os moradores'
-                  : 'Tocar campainha'}
-            </button>
+              <FeedbackAlert variant="error" message={submitError} />
 
-            <p className="doorbell-privacy-note">
-              Nenhum telefone ou nome de morador é exibido nesta tela.
-            </p>
+              <button type="submit" className="primary-button" disabled={submitting}>
+                <BellIcon size={20} />
+                {submitting
+                  ? 'Tocando campainha...'
+                  : isBroadcast
+                    ? 'Avisar todos os moradores'
+                    : 'Tocar campainha'}
+              </button>
+
+              <p className="doorbell-privacy-note">
+                Nenhum telefone ou nome de morador é exibido nesta tela.
+              </p>
+            </div>
           </form>
         )}
       </section>

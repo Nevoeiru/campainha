@@ -1,6 +1,20 @@
+.resident-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.resident-main,
+.resident-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
 .resident-divider {
   height: 1px;
-  background-color: #e2e8f0;
+  background-color: #dbeafe;
   border: 0;
   margin-block: var(--space-1);
 }
@@ -8,4 +22,17 @@
 .resident-note {
   font-size: 0.875rem;
   color: var(--color-text-muted);
+}
+
+@media (min-width: 860px) {
+  .resident-grid {
+    grid-template-columns: 1.15fr 0.95fr;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .resident-aside {
+    padding-inline-start: var(--space-6);
+    border-inline-start: 1px solid #dbeafe;
+  }
 }

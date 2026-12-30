@@ -15,7 +15,7 @@ export default function ReplyPage() {
   const missingParams = !ringId || !replyToken;
 
   return (
-    <main className="app-shell">
+    <main className="app-shell app-shell-medium">
       <AppHeader
         icon={<MessageIcon size={24} />}
         title="Atender portaria"

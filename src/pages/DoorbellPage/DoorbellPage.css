@@ -1,3 +1,16 @@
+.doorbell-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.doorbell-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
 .doorbell-section {
   display: flex;
   flex-direction: column;
@@ -8,4 +21,21 @@
   font-size: 0.8125rem;
   color: var(--color-text-muted);
   text-align: center;
+}
+
+@media (min-width: 860px) {
+  .doorbell-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .doorbell-col-right {
+    padding-inline-start: var(--space-6);
+    border-inline-start: 1px solid #dbeafe;
+  }
+
+  .doorbell-privacy-note {
+    text-align: left;
+  }
 }

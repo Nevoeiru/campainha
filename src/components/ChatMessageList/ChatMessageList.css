@@ -52,3 +52,10 @@
   font-size: 0.9375rem;
   line-height: 1.38;
 }
+
+@media (min-width: 860px) {
+  .chat-list {
+    max-height: 360px;
+    min-height: 220px;
+  }
+}
