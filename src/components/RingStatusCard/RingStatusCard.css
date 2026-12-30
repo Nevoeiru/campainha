@@ -1,0 +1,78 @@
+.ring-status-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+}
+
+.ring-status-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.ring-status-waiting {
+  background-color: var(--color-info-bg);
+  color: var(--color-accent);
+  animation: pulse-ring 1.8s ease-in-out infinite;
+}
+
+.ring-status-replied {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.ring-status-expired {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.ring-status-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.ring-status-subtitle {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.ring-reply-bubble {
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  color: var(--color-success-text);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.ring-timer {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.28);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 12px rgba(2, 132, 199, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-status-waiting {
+    animation: none;
+  }
+}

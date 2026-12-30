@@ -1,0 +1,11 @@
+.resident-divider {
+  height: 1px;
+  background-color: #e2e8f0;
+  border: 0;
+  margin-block: var(--space-1);
+}
+
+.resident-note {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
